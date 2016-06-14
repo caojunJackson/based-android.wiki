@@ -3,18 +3,20 @@
         基本上每一个应用程序都会有一个自己的Application，并让它继承自系统的Application类，然后在自己的Application类中去封装一些通用的操作。其实这并不是Google所推荐的一种做法，因为这样我们只是把Application当成了一个通用工具类来使用的，而实际上使用一个简单的单例类也可以实现同样的功能。但是根据观察，有太多的项目都是这样使用Application的。当然这种做法也并没有什么副作用，只是说明还是有不少人对于Application理解的还有些欠缺。那么这里我们先来对Application的设计进行分析，讲一些大家所不知道的细节，然后再看一下平时使用Application的问题。
        首先新建一个MyApplication并让它继承自Application，然后在AndroidManifest.xml文件中对MyApplication进行指定，如下所示：
 
-`<application  `
-    `android:name=".MyApplication"  `
-    `android:allowBackup="true"  `
-    `android:icon="@drawable/ic_launcher"  `
-    `android:label="@string/app_name"  `
-    `android:theme="@style/AppTheme" >  `
-    `......  `
-`</application>`
+<application  
+    android:name=".MyApplication"  
+    android:allowBackup="true"  
+    android:icon="@drawable/ic_launcher" 
+    android:label="@string/app_name"  
+    android:theme="@style/AppTheme" >  
+    ......  
+</application>
 
        指定完成后，当我们的程序启动时Android系统就会创建一个MyApplication的实例，如果这里不指定的话就会默认创建一个Application的实例。 
       前面提到过，现在很多的Application都是被当作通用工具类来使用的，那么既然作为一个通用工具类，我们要怎样才能获取到它的实例呢？如下所示：
-public class MainActivity extends Activity { 
+
+
+`public class MainActivity extends Activity { 
         @Override 
         protected void onCreate(Bundle savedInstanceState) { 
                    super.onCreate(savedInstanceState); 
@@ -22,8 +24,7 @@ public class MainActivity extends Activity {
                     MyApplication myApp = (MyApplication) getApplication(); 
                    Log.d("TAG", "getApplication is " + myApp); 
             } 
-}
-复制代码
+}`
          可以看到，代码很简单，只需要调用getApplication()方法就能拿到我们自定义的Application的实例了，打印结果如下所示：
 
 
